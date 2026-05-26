@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wutthiphon Hengwatthana — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1814;
+      --ink-mid:   #3b3630;
+      --ink-soft:  #6b635a;
+      --cream:     #faf8f4;
+      --cream-mid: #f0ece3;
+      --gold:      #9a7c45;
+      --gold-lt:   #c4a96a;
+      --rule:      #c8bfaf;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--cream-mid);
+      font-family: 'EB Garamond', Georgia, serif;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1rem 4rem;
+    }
+
+    /* ── PRINT CONTROLS ── */
+    .controls {
+      display: flex;
+      gap: .75rem;
+      margin-bottom: 1.75rem;
+      align-self: flex-end;
+      margin-right: calc(50% - 420px);
+    }
+    .btn {
+      font-family: 'Cinzel', serif;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .5rem 1.25rem;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-primary { background: var(--gold); color: #fff; }
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-secondary { background: transparent; color: var(--gold); }
+    .btn-secondary:hover { background: var(--gold); color: #fff; }
+
+    /* ── PAPER ── */
+    .paper {
+      background: var(--cream);
+      width: 100%;
+      max-width: 840px;
+      padding: 4rem 4.5rem 4.5rem;
+      box-shadow:
+        0 1px 3px rgba(0,0,0,.07),
+        0 4px 16px rgba(0,0,0,.09),
+        0 12px 40px rgba(0,0,0,.06);
+      position: relative;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise .65s ease forwards .1s;
+    }
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* corner ornament */
+    .paper::before, .paper::after {
+      content: '';
+      position: absolute;
+      width: 28px; height: 28px;
+      border-color: var(--gold-lt);
+      border-style: solid;
+    }
+    .paper::before { top: 22px; left: 22px; border-width: 1.5px 0 0 1.5px; }
+    .paper::after  { bottom: 22px; right: 22px; border-width: 0 1.5px 1.5px 0; }
+
+    /* ── HEADER ── */
+    .header { text-align: center; padding-bottom: 2rem; }
+
+    .name {
+      font-family: 'Cinzel', serif;
+      font-size: 2.05rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: .35rem;
+    }
+    .title-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: .06em;
+      margin-bottom: 1.3rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .3rem 1.5rem;
+      font-size: .82rem;
+      color: var(--ink-soft);
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: .03em;
+    }
+    .contact-bar span { display: flex; align-items: center; gap: .4rem; }
+    .contact-bar .ic {
+      width: 13px; height: 13px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .contact-bar a { color: inherit; text-decoration: none; }
+    .contact-bar a:hover { color: var(--gold); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      margin: 0 0 1.6rem;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--rule); }
+    .divider-diamond {
+      width: 7px; height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── SECTIONS ── */
+    section { margin-bottom: 1.9rem; }
+    section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .85rem;
+    }
+
+    /* Summary */
+    .summary p {
+      font-size: .975rem;
+      line-height: 1.78;
+      color: var(--ink-mid);
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .5rem 1.5rem;
+    }
+    .skill-category { }
+    .skill-category h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .85rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: .25rem;
+    }
+    .skill-category ul {
+      list-style: none;
+      font-size: .88rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .skill-category ul li::before {
+      content: '·';
+      color: var(--gold-lt);
+      margin-right: .35rem;
+    }
+
+    /* Experience / Education entries */
+    .entry { margin-bottom: 1.3rem; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .2rem .5rem;
+      margin-bottom: .15rem;
+    }
+    .entry-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .entry-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .85rem;
+      font-style: italic;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .entry-org {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .88rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: .45rem;
+    }
+    .entry-body {
+      font-size: .9rem;
+      line-height: 1.72;
+      color: var(--ink-mid);
+    }
+    .entry-body ul { padding-left: 1.1rem; }
+    .entry-body ul li { margin-bottom: .18rem; }
+    .entry-body ul li::marker { color: var(--gold-lt); }
+
+    /* Edit overlay */
+    [contenteditable='true']:focus {
+      outline: 1.5px dashed var(--gold-lt);
+      outline-offset: 2px;
+      border-radius: 2px;
+      background: rgba(154,124,69,.04);
+    }
+    .edit-hint {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .8rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-top: 1.5rem;
+      opacity: .7;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls, .edit-hint { display: none !important; }
+      .paper {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 2.5cm 2.2cm;
+        opacity: 1;
+        transform: none;
+      }
+      .paper::before, .paper::after { display: none; }
+      section { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 600px) {
+      .paper { padding: 2.5rem 1.6rem 3rem; }
+      .controls { margin-right: 0; align-self: stretch; justify-content: center; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .name { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <button class="btn btn-secondary" id="editBtn">Edit Resume</button>
+    <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <article class="paper" id="resume">
+
+    <!-- ══ HEADER ══ -->
+    <header class="header">
+      <div class="name" contenteditable="false">Wutthiphon Hengwatthana</div>
+      <div class="title-line" contenteditable="false">Professional &amp; Versatile — Open to Opportunities</div>
+      <div class="contact-bar">
+        <span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span contenteditable="false">wutthiphon@email.com</span>
+        </span>
+        <span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.85a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span contenteditable="false">+66 XX XXX XXXX</span>
+        </span>
+        <span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span contenteditable="false">Thailand</span>
+        </span>
+        <span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <a href="#" contenteditable="false">linkedin.com/in/wutthiphon</a>
+        </span>
+      </div>
+    </header>
+
+    <!-- ── Professional Summary ── -->
+    <section class="summary">
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="section-title">Professional Summary</div>
+      <p contenteditable="false">
+        A dedicated and results-driven professional with a strong foundation in analytical thinking,
+        collaborative problem-solving, and continuous learning. Adept at adapting to diverse environments
+        and delivering high-quality work under pressure. Committed to bringing value to organisations
+        through diligence, integrity, and a proactive approach to every challenge.
+      </p>
+    </section>
+
+    <!-- ── Skills ── -->
+    <section>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="section-title">Core Competencies</div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Technical</h4>
+          <ul>
+            <li contenteditable="false">Microsoft Office Suite</li>
+            <li contenteditable="false">Data Analysis</li>
+            <li contenteditable="false">Project Planning</li>
+            <li contenteditable="false">Research &amp; Reporting</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Professional</h4>
+          <ul>
+            <li contenteditable="false">Team Leadership</li>
+            <li contenteditable="false">Stakeholder Management</li>
+            <li contenteditable="false">Problem Solving</li>
+            <li contenteditable="false">Time Management</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h4>Languages</h4>
+          <ul>
+            <li contenteditable="false">Thai — Native</li>
+            <li contenteditable="false">English — Professional</li>
+            <li contenteditable="false">Add more as needed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Experience ── -->
+    <section>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="section-title">Professional Experience</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role" contenteditable="false">Position Title</span>
+          <span class="entry-date" contenteditable="false">Month Year – Present</span>
+        </div>
+        <div class="entry-org" contenteditable="false">Company Name · Location</div>
+        <div class="entry-body">
+          <ul>
+            <li contenteditable="false">Led cross-functional initiatives that improved operational efficiency by an estimated 20%, collaborating closely with senior stakeholders.</li>
+            <li contenteditable="false">Developed and maintained comprehensive reports and documentation to support data-driven decision-making across departments.</li>
+            <li contenteditable="false">Mentored junior team members and coordinated task delegation to ensure project milestones were met on schedule.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role" contenteditable="false">Previous Position Title</span>
+          <span class="entry-date" contenteditable="false">Month Year – Month Year</span>
+        </div>
+        <div class="entry-org" contenteditable="false">Previous Company · Location</div>
+        <div class="entry-body">
+          <ul>
+            <li contenteditable="false">Executed day-to-day responsibilities with high accuracy and attention to detail, contributing to team performance targets.</li>
+            <li contenteditable="false">Collaborated with internal teams to streamline processes, reducing turnaround time and improving customer satisfaction scores.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Education ── -->
+    <section>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="section-title">Education</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-role" contenteditable="false">Bachelor of [Your Field]</span>
+          <span class="entry-date" contenteditable="false">Year – Year</span>
+        </div>
+        <div class="entry-org" contenteditable="false">University Name · Thailand</div>
+        <div class="entry-body" contenteditable="false">Relevant coursework, honours, thesis, or notable achievements can be listed here.</div>
+      </div>
+    </section>
+
+    <!-- ── Certifications ── -->
+    <section>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="section-title">Certifications &amp; Achievements</div>
+      <div class="entry-body">
+        <ul>
+          <li contenteditable="false">Certification Name — Issuing Body, Year</li>
+          <li contenteditable="false">Award or Recognition — Organisation, Year</li>
+          <li contenteditable="false">Add or remove items as needed</li>
+        </ul>
+      </div>
+    </section>
+
+  </article>
+
+  <p class="edit-hint" id="editHint">Click "Edit Resume" above to personalise each field directly in the browser.</p>
+
+  <script>
+    const editBtn = document.getElementById('editBtn');
+    let editing = false;
+
+    editBtn.addEventListener('click', () => {
+      editing = !editing;
+      const fields = document.querySelectorAll('[contenteditable]');
+      fields.forEach(el => el.setAttribute('contenteditable', editing ? 'true' : 'false'));
+      editBtn.textContent = editing ? 'Lock & Save' : 'Edit Resume';
+      editBtn.classList.toggle('btn-primary', editing);
+      editBtn.classList.toggle('btn-secondary', !editing);
+      document.getElementById('editHint').textContent = editing
+        ? 'Click any text to edit it. Press "Lock & Save" when you are done.'
+        : 'Click "Edit Resume" above to personalise each field directly in the browser.';
+    });
+  </script>
+
+</body>
+</html>
